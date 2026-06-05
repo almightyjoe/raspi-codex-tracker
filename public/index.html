@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Joe Desktop</title>
+    <link rel="icon" href="/tracker-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-left-collapsed="false" data-right-collapsed="false">
+    <div class="window-shell">
+      <header class="top-bar">
+        <div class="brand-row">
+          <img class="brand-icon" src="/tracker-icon.svg" alt="" />
+          <div>
+            <p class="eyebrow">Desktop</p>
+            <h1>AI-Joe Desktop</h1>
+          </div>
+        </div>
+
+        <nav class="menu-row">
+          <div class="menu-cluster">
+            <button id="file-menu-button" class="menu-label-button" title="Open the File menu">File</button>
+            <button class="menu-label-button" title="Edit tools are not implemented yet">Edit</button>
+            <button class="menu-label-button" title="View tools are not implemented yet">View</button>
+            <button class="menu-label-button" title="Chat tools are not implemented yet">Chat</button>
+            <button class="menu-label-button" title="Help tools are not implemented yet">Help</button>
+          </div>
+          <div class="menu-actions">
+            <button id="toggle-left-button" class="menu-button ghost" title="Collapse or expand the chatbar">Chatbar</button>
+            <button id="toggle-right-button" class="menu-button ghost" title="Collapse or expand the inspector">Inspector</button>
+          </div>
+        </nav>
+
+        <div id="file-menu" class="file-menu hidden">
+          <button id="menu-new-chat" class="file-menu-item" title="Start a new chat thread">New Chat</button>
+          <button id="menu-resume-chat" class="file-menu-item" title="Resume the selected chat thread">Resume Selected</button>
+          <button id="menu-fork-chat" class="file-menu-item" title="Fork the selected chat thread">Fork Selected</button>
+          <button id="menu-refresh" class="file-menu-item" title="Rebuild the AI-Joe Desktop session index">Refresh Index</button>
+          <button id="menu-save-capsule" class="file-menu-item" title="Save a compact capsule for the selected chat">Save Capsule</button>
+          <button id="menu-restart" class="file-menu-item" title="Restart the AI-Joe Desktop service">Restart App</button>
+          <button id="menu-stop" class="file-menu-item" title="Stop the AI-Joe Desktop service">Stop App</button>
+        </div>
+      </header>
+
+      <div class="workspace-shell">
+        <aside class="left-rail panel">
+          <section class="rail-section">
+            <button id="start-new-button" class="hero-action" title="Create a new chat thread">+ New Chat</button>
+            <label class="field-wrap">
+              <span class="field-label">Search</span>
+              <input id="search-input" class="text-input" type="search" placeholder="Search conversations" title="Search across project conversations" />
+            </label>
+            <div class="shortcut-stack">
+              <button id="automations-button" class="shortcut-card" title="Open automations actions">Automations</button>
+              <button id="plugins-button" class="shortcut-card" title="Open plugins information">Plugins</button>
+            </div>
+            <div id="utility-panel" class="utility-panel hidden"></div>
+          </section>
+
+          <section class="rail-section grow">
+            <div class="section-head">
+              <h2>Projects</h2>
+              <span id="session-count-badge" class="pill">0</span>
+            </div>
+            <div id="project-thread-list" class="project-thread-list"></div>
+          </section>
+
+          <section class="rail-section">
+            <div class="section-head">
+              <h2>Saved Capsules</h2>
+              <span id="archive-count-left" class="pill muted-pill">0</span>
+            </div>
+            <div id="archive-list-left" class="working-file-list"></div>
+          </section>
+        </aside>
+
+        <main class="center-workspace panel">
+          <div class="thread-head">
+            <div>
+              <h2 id="detail-title">Select a conversation or start a new chat</h2>
+            </div>
+            <div class="thread-status">
+              <span id="selected-session-badge" class="pill muted-pill">None</span>
+              <span id="app-status-badge" class="pill">Checking</span>
+            </div>
+          </div>
+
+          <div class="thread-surface">
+            <pre id="terminal-output" class="terminal-output dominant-terminal"></pre>
+            <div id="conversation-list" class="conversation-list"></div>
+          </div>
+        </main>
+
+        <aside class="right-rail panel">
+          <section class="rail-section">
+            <div class="section-head">
+              <h2>Your Prompt</h2>
+              <div class="button-row compact">
+                <button id="resume-selected-button" class="inline-button" title="Resume the selected chat thread">Resume</button>
+                <button id="fork-selected-button" class="inline-button" title="Fork the selected chat thread">Fork</button>
+              </div>
+            </div>
+            <div class="guidance-box">
+              <strong>Starting a new chat</strong>
+              <p>
+                1. Click a project conversation on the left and use <em>Use Selected Folder</em>, or type a full folder path manually.
+              </p>
+              <p>
+                2. Enter your message in <em>Message To AI-Joe</em>.
+              </p>
+              <p>
+                3. Click <em>Launch Chat</em>.
+              </p>
+            </div>
+            <label class="field-wrap">
+              <span class="field-label">Project Folder</span>
+              <input id="cwd-input" class="text-input" type="text" list="cwd-suggestions" title="Working folder for the next AI-Joe chat task" />
+              <datalist id="cwd-suggestions"></datalist>
+            </label>
+            <div class="button-row">
+              <button id="browse-folder-button" class="menu-button ghost" title="Open a folder picker to choose the working folder">Browse Folder</button>
+              <button id="apply-project-button" class="menu-button ghost" title="Use the selected conversation's working folder in the prompt panel">Use Selected Folder</button>
+            </div>
+            <label class="field-wrap">
+              <span class="field-label">Message To AI-Joe</span>
+              <textarea id="prompt-input" class="text-input text-area large-area" rows="5" placeholder="Tell AI-Joe what to do" title="Your next prompt or instruction"></textarea>
+            </label>
+            <div class="button-row">
+              <button id="launch-chat-button" class="menu-button accent" title="Start a new live AI-Joe chat using the prompt above">Launch Chat</button>
+              <button id="archive-button" class="menu-button ghost" title="Save a compact capsule for the selected chat thread">Save Capsule</button>
+            </div>
+          </section>
+
+          <section class="rail-section">
+            <div class="section-head">
+              <h2>Live Session</h2>
+              <button id="stop-live-button" class="inline-button" title="Send Ctrl+C to the active live session">Ctrl+C</button>
+            </div>
+            <select id="live-session-select" class="text-input select-input" title="Choose which live session to control"></select>
+            <textarea id="terminal-input" class="text-input text-area" rows="3" placeholder="Send input to the active live session" title="Send text directly into the active live Codex session"></textarea>
+            <div class="button-row">
+              <button id="send-input-button" class="menu-button accent" title="Send the text in the box above to the live session">Send</button>
+              <button id="send-enter-button" class="menu-button ghost" title="Send a newline to the live session">Enter</button>
+            </div>
+          </section>
+
+          <section class="rail-section">
+            <div class="section-head">
+              <h2>Workspace & Files</h2>
+            </div>
+            <div class="workspace-box">
+              <div class="workspace-row">
+                <span class="workspace-label">Current Folder</span>
+                <button id="open-folder-button" class="inline-button" title="Open the working folder on the desktop">Open Folder</button>
+              </div>
+              <div id="workspace-path" class="workspace-path">No folder selected</div>
+            </div>
+            <div id="working-file-list" class="working-file-list"></div>
+          </section>
+
+          <section class="rail-section">
+            <div class="section-head">
+              <h2>Inspector</h2>
+            </div>
+            <div id="detail-meta" class="meta-grid"></div>
+            <div class="meta-inline">
+              <span class="meta-pill">Indexed: <strong id="index-timestamp">Loading</strong></span>
+              <span class="meta-pill">Live: <strong id="live-count-badge">0</strong></span>
+              <span class="meta-pill">Capsules: <strong id="archive-count-badge">0</strong></span>
+            </div>
+          </section>
+
+          <section class="rail-section">
+            <div class="section-head">
+              <h2>Capsule</h2>
+              <span id="archive-state" class="pill muted-pill">Not saved</span>
+            </div>
+            <div id="archive-summary" class="muted info-block">
+              Save Capsule stores bounded context instead of full transcript copies.
+            </div>
+            <div id="archive-files" class="chip-list"></div>
+            <div id="file-mentions" class="chip-list subtle"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

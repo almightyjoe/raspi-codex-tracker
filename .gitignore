@@ -1,0 +1,5 @@
+node_modules/
+npm-debug.log*
+
+# Runtime data generated from local Codex sessions.
+tracker-data/

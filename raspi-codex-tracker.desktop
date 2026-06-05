@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=AI-Joe Desktop
+Comment=AI-Joe Desktop conversation workspace for Codex
+Exec=/home/joe/codex/codex_lx/scripts/start-tracker.sh
+Path=/home/joe/codex/codex_lx
+Icon=/home/joe/codex/codex_lx/public/tracker-icon.svg
+Terminal=false
+Categories=Development;Utility;

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="AI-Joe Desktop icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f6a64"/>
+      <stop offset="100%" stop-color="#b44f2b"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="url(#bg)"/>
+  <rect x="20" y="22" width="36" height="84" rx="10" fill="#f7f0e3" opacity="0.95"/>
+  <rect x="64" y="22" width="42" height="84" rx="10" fill="#171614" opacity="0.94"/>
+  <path d="M31 40h14M31 54h14M31 68h14M31 82h14" stroke="#1f6a64" stroke-width="6" stroke-linecap="round"/>
+  <path d="M74 40h20M74 56h20M74 72h20" stroke="#f0b24e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M72 92c6-8 12-12 22-12" stroke="#f7f0e3" stroke-width="6" stroke-linecap="round"/>
+</svg>

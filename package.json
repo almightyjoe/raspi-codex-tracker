@@ -1,0 +1,13 @@
+{
+  "name": "raspi-codex-tracker",
+  "version": "0.1.0",
+  "description": "Raspberry Pi Codex conversation tracker with history sidebar and live resume/fork controls.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
